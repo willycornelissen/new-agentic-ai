@@ -1,5 +1,4 @@
-# Compiled binary
-/new-agentic-ai
+# Compiled test/coverage outputs
 *.exe
 *.test
 *.out
