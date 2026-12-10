@@ -1,0 +1,21 @@
+# Compiled binary
+/new-agentic-ai
+*.exe
+*.test
+*.out
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

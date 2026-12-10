@@ -1,0 +1,63 @@
+# {{.ProjectName}}
+
+{{.Description}}
+
+Initialized for AI-assisted software engineering with Google's
+**Elephant-Goldfish Model (EGM)** and **Google Antigravity** as the agent harness.
+
+---
+
+## Quickstart with Google Antigravity
+
+Launch Antigravity CLI inside this repository:
+
+```sh
+agy
+```
+
+### Core EGM Workflow Commands
+
+| Command | Role | When to use |
+| :--- | :--- | :--- |
+| `/egm:egm-brainstorm <idea>` | Elephant + Goldfish | Explore requirements, surface risks, and create `concepts_brief.md`. |
+| `/egm:egm-draft` | Elephant | Turn an approved brief into a design spec under `docs/designs/`. |
+| `/egm:egm-review <path>` | Goldfish (fresh eyes) | Run a 5-stage stateless review on a design doc before coding. |
+| `/egm:egm-resolve <report>` | Elephant + Human | Triage review findings and apply approved edits to the spec. |
+| `/egm:egm-lite` | Fast-track | Small bug fixes, isolated refactors, or minor spec iterations. |
+| `/egm:egm-bootstrap <path>` | Scouts | Document an existing codebase bottom-up with directory `README.md`s. |
+| `/egm:egm-drift-report docs/designs/` | Auditor | Detect drift between checked-in design docs and live code. |
+
+---
+
+## Repository Structure
+
+```text
+{{.ProjectName}}/
+├── AGENTS.md                         # Canonical engineering rules & verification gates
+├── GEMINI.md                         # Google Antigravity harness configuration
+├── CONTRIBUTING.md                   # AI-assisted workflow & human review standards
+├── .agents/
+│   ├── hooks.json                    # Antigravity lifecycle hooks (starter safety gate)
+│   ├── scripts/                      # Hook helper scripts
+│   ├── skills/{{.ProjectSlug}}-elephant/  # Project context loader skill
+│   └── plugins/egm/                  # Bundled Google EGM plugin (skills, agents, standards)
+├── .github/
+│   └── PULL_REQUEST_TEMPLATE.md      # Design-doc & AI accountability PR checklist
+└── docs/
+    ├── designs/
+    │   ├── SITEMAP.md                # Index of feature & architecture design specs
+    │   └── TEMPLATE.md               # Standard EGM specification template
+    └── adr/
+        ├── README.md                 # ADR conventions
+        └── 0001-adopt-egm-and-antigravity.md
+```
+
+---
+
+## Verification
+
+Validate the bundled EGM plugin with Antigravity CLI:
+
+```sh
+agy plugin validate --strict .agents/plugins/egm
+```

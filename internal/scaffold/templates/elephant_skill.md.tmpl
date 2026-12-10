@@ -1,0 +1,33 @@
+---
+name: {{.ProjectSlug}}-elephant
+description: >-
+  Loads project architecture, design index, ADRs, and engineering rules for
+  {{.ProjectName}}. Activate this skill when starting design, planning,
+  implementation, or review tasks in this repository.
+---
+
+# {{.ProjectName}} — Elephant Context Loader
+
+Use this skill to ground an **Elephant** session with the repository's canonical
+context before brainstorming, drafting specifications, or making architectural
+decisions.
+
+## Reading Checklist
+
+1. Read [AGENTS.md](../../../AGENTS.md) for project rules, verification gates, and
+   EGM workflow boundaries.
+2. Read [GEMINI.md](../../../GEMINI.md) for Google Antigravity harness configuration
+   and subagent delegation notes.
+3. Read [docs/designs/SITEMAP.md](../../../docs/designs/SITEMAP.md) to discover
+   existing feature specifications and their approval status.
+4. Read [docs/adr/README.md](../../../docs/adr/README.md) to review recorded
+   Architecture Decision Records (ADRs).
+5. Inspect the top-level directory tree before proposing new modules or abstractions
+   so existing utilities are reused instead of duplicated.
+
+## Conventions
+
+- New feature specs belong in `docs/designs/<feature>.md` (use
+  [docs/designs/TEMPLATE.md](../../../docs/designs/TEMPLATE.md)).
+- Always register new design docs in `docs/designs/SITEMAP.md`.
+- Keep this skill concise; update it only when major architectural entrypoints change.

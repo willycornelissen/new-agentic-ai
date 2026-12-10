@@ -1,0 +1,65 @@
+# Agent Guidelines for {{.ProjectName}}
+
+{{.Description}}
+
+This repository is configured for **Spec-Driven Development** using Google's
+**Elephant-Goldfish Model (EGM)** and **Google Antigravity** as the agent harness.
+
+---
+
+## 1. Core Engineering Workflow (EGM)
+
+1. **Explore & Clarify (`/egm:egm-brainstorm`)**: For new features or architectural
+   changes, explore requirements and trade-offs before writing code.
+2. **Draft Specification (`/egm:egm-draft`)**: Write a structured design document in
+   `docs/designs/<feature>.md` using `docs/designs/TEMPLATE.md`, and register it in
+   `docs/designs/SITEMAP.md`.
+3. **Goldfish Review (`/egm:egm-review <path>`)**: Audit the design with fresh-context,
+   read-only Goldfish reviewers to expose blind spots and unstated assumptions.
+4. **Resolve & Human Approval (`/egm:egm-resolve`)**: Address findings and wait for
+   explicit human approval before implementing non-trivial changes.
+5. **Fast-Track Small Changes (`/egm:egm-lite`)**: For small bug fixes, isolated
+   refactors, or minor spec updates, skip heavy design ceremonies and iterate directly.
+6. **Keep Docs & Code Aligned (`/egm:egm-drift-report docs/designs/`)**: Periodically
+   verify that checked-in design documents match the live codebase.
+
+> **Rule:** Never write production code during `/egm:egm-draft`. Wait for explicit
+> human approval on specifications before starting implementation.
+
+---
+
+## 2. Code Quality & Architecture Principles
+
+- **Correctness First**: Handle edge cases, validate inputs at system boundaries, and
+  fail explicitly with actionable errors instead of silent fallbacks.
+- **No Duplicated Logic**: Extract shared helpers when two blocks share behavior; prefer
+  table-driven or parameterized designs over repetitive conditionals.
+- **Small, Focused Units**: Keep functions single-purpose with shallow nesting and early
+  returns.
+- **YAGNI**: Do not add speculative abstractions, unused configuration knobs, or
+  unrequested features.
+- **Documentation Integrity**: Preserve existing comments and docstrings unrelated to
+  your changes. Record significant architectural decisions in `docs/adr/`.
+
+---
+
+## 3. Verification & Quality Gates
+
+Before reporting any task as complete:
+
+1. Build the project and verify compilation succeeds with zero errors.
+2. Run the full automated test suite after your **final** edit.
+3. Run project linters/static analysis and fix all new warnings.
+4. Only claim tests, builds, or checks as passing if you ran them after the final edit
+   and observed every case pass without skipped or relaxed assertions.
+
+---
+
+## 4. Security & Repository Hygiene
+
+- **Secrets**: Never commit credentials, API keys, tokens, or `.env` files. Only
+  `.env.example` templates with placeholder values may be committed.
+- **Human Accountability**: Never force-push shared branches, rewrite published history,
+  or open pull requests autonomously without explicit human review and approval.
+- **Context Budget**: Keep `AGENTS.md` and `GEMINI.md` concise. Place multi-step
+  workflows in `.agents/skills/` and detailed specifications in `docs/`.

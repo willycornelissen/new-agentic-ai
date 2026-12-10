@@ -1,0 +1,29 @@
+# Contributing to {{.ProjectName}}
+
+This project follows **Spec-Driven Development** with Google's **Elephant-Goldfish Model (EGM)**
+and human-in-the-loop accountability.
+
+## Development Workflow
+
+1. **Design First for Non-Trivial Changes**:
+   - Run `/egm:egm-brainstorm` to validate the problem and trade-offs.
+   - Draft a specification in `docs/designs/<feature>.md` using `docs/designs/TEMPLATE.md`.
+   - Run `/egm:egm-review docs/designs/<feature>.md` to audit the design with fresh-context
+     Goldfish reviewers, and resolve findings with `/egm:egm-resolve`.
+   - Register the design in `docs/designs/SITEMAP.md`.
+2. **Small Changes**:
+   - Use `/egm:egm-lite` for small bug fixes, tests, or isolated refactors that do not
+     alter system architecture.
+3. **Implementation & Verification**:
+   - Implement against the approved specification.
+   - Run all build, unit test, and lint checks after the final edit.
+   - Record major architectural decisions as ADRs in `docs/adr/`.
+
+## Human Accountability
+
+AI assistants can draft specifications, write code, and review plans, **but humans own
+every commit and pull request**. Never merge or submit AI-generated changes without:
+
+- Reading the diff end to end.
+- Confirming tests and static checks ran and passed after the final change.
+- Linking the approved design spec (if applicable) in `.github/PULL_REQUEST_TEMPLATE.md`.

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Starter Antigravity PreToolUse hook for run_command safety checks.
+# Enable in .agents/hooks.json by setting "enabled": true.
+# Reads the Antigravity hook JSON payload from stdin and returns a JSON decision.
+
+set -euo pipefail
+
+payload="$(cat)"
+
+if printf '%s' "$payload" | grep -qE '(rm[[:space:]]+-rf[[:space:]]+/([[:space:]"'\'']|$)|git[[:space:]]+push[[:space:]]+(--force|-f)([[:space:]"'\'']|$)|mkfs\.)'; then
+  printf '{"decision":"ask","reason":"Potentially destructive shell command detected by workspace safety-gate hook."}\n'
+  exit 0
+fi
+
+printf '{"decision":"allow"}\n'

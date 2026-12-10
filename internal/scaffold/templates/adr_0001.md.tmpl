@@ -1,0 +1,32 @@
+# ADR 0001: Adopt Elephant-Goldfish Model (EGM) and Google Antigravity Harness
+
+* **Status:** Accepted
+* **Date:** {{.Date}}
+
+## Context
+
+AI-assisted software engineering accelerates implementation, which creates a risk of
+shipping unreviewed assumptions, blind consensus between developer and agent, and
+architectural drift when specs are skipped.
+
+## Decision
+
+1. Adopt Google's **Elephant-Goldfish Model (EGM)** for Spec-Driven Development:
+   - Use **Elephant** sessions (`/egm:egm-brainstorm`, `/egm:egm-draft`) to explore
+     requirements and draft specifications under `docs/designs/`.
+   - Use stateless, read-only **Goldfish** subagents (`/egm:egm-review`) to audit
+     designs with zero prior conversation bias before implementation begins.
+   - Use `/egm:egm-lite` for small, low-risk iterations.
+2. Standardize on **Google Antigravity** as the workspace harness:
+   - Bundle the EGM runtime plugin locally in `.agents/plugins/egm/` so every
+     contributor and CI check has reproducible skills, personas, and standards.
+   - Configure workspace rules in `AGENTS.md` and `GEMINI.md`, plus a project
+     Elephant context loader in `.agents/skills/{{.ProjectSlug}}-elephant/SKILL.md`.
+
+## Consequences
+
+- **Positive:** Consistent design review discipline, reproducible workspace-local
+  tooling, and lower risk of unverified AI-generated architecture.
+- **Trade-off:** Non-trivial features spend upfront time on specification and Goldfish
+  review before coding starts; contributors should bypass full review ceremony via
+  `/egm:egm-lite` for small fixes.

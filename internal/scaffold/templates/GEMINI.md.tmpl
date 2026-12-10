@@ -1,0 +1,34 @@
+# Google Antigravity Harness Instructions
+
+This workspace is preconfigured for **Google Antigravity** (`agy` CLI, Antigravity App,
+and Antigravity for IDEs). Follow the universal project rules in `AGENTS.md` alongside
+the Antigravity-specific harness setup below.
+
+## Bundled EGM Plugin & Project Context
+
+- **EGM Plugin**: `.agents/plugins/egm/` bundles the full Google Elephant-Goldfish Model
+  runtime (`skills/`, `agents/`, `resources/`).
+  - Verify plugin integrity anytime with:
+    `agy plugin validate --strict .agents/plugins/egm`
+- **Project Elephant Skill**: `.agents/skills/{{.ProjectSlug}}-elephant/SKILL.md` provides
+  progressive-disclosure project context (`docs/designs/SITEMAP.md`, `docs/adr/`,
+  `AGENTS.md`). Activate it when starting design or architectural work.
+- **Lifecycle Hooks**: `.agents/hooks.json` contains a starter `PreToolUse` safety
+  gate (disabled by default; set `"enabled": true` to activate).
+
+## Antigravity Delegation Rules for Goldfish Reviews
+
+- Spawn fresh-context Goldfish reviewers using `invoke_subagent` (never reuse the
+  parent conversation context for a Goldfish review).
+- In Antigravity CLI (`agy`), plugin-bundled subagents under `agents/*.md` run with
+  read-only tools by default. Dispatch Goldfish reviewers directly in parallel from
+  the root agent rather than nesting through `egm-synthesizer`.
+- For `/egm:egm-bootstrap`, run sequential orchestration from the root agent so it can
+  dispatch scouts and write directory `README.md` contracts cleanly.
+
+## Context & Scratch Artifacts
+
+- Use Antigravity's conversation artifact directory or `.dev/` (gitignored) for
+  intermediate brainstorm briefs, drafts, and stage review reports.
+- Commit only reviewed and approved specifications under `docs/designs/` and
+  architectural decisions under `docs/adr/`.
