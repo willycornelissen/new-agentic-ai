@@ -8,16 +8,58 @@ CLI em Go para criar novos projetos já preparados para desenvolvimento assistid
 - Git
 - Google Antigravity CLI (`agy`) para executar os fluxos e validar o plugin EGM (opcional na geração, recomendado no uso)
 
-## Build e Instalação
+## Build e Instalação (Como gerar o executável)
+
+O projeto utiliza apenas a biblioteca padrão do Go e embarca todos os templates e o plugin EGM no próprio binário (via `go:embed`), não exigindo dependências externas em tempo de execução além do `git`.
+
+### 1. Gerar o executável localmente
+
+Na raiz do repositório, execute:
 
 ```sh
 go build -o new-agentic-ai .
 ```
 
-Ou instale diretamente no `GOPATH/bin`:
+Isso gera o binário autocontido `./new-agentic-ai` no diretório atual.
+
+Para definir uma versão customizada no binário (sobrescrevendo `cli.Version`, cujo padrão é `0.1.0`):
+
+```sh
+go build -ldflags "-X new-agentic-ai/internal/cli.Version=1.0.0" -o new-agentic-ai .
+```
+
+### 2. Compilação cruzada (Linux, macOS e Windows)
+
+```sh
+# Linux (amd64)
+GOOS=linux GOARCH=amd64 go build -o dist/new-agentic-ai-linux-amd64 .
+
+# macOS (Apple Silicon)
+GOOS=darwin GOARCH=arm64 go build -o dist/new-agentic-ai-darwin-arm64 .
+
+# Windows (amd64)
+GOOS=windows GOARCH=amd64 go build -o dist/new-agentic-ai.exe .
+```
+
+### 3. Instalar globalmente no `PATH`
+
+Para instalar diretamente em `$(go env GOPATH)/bin` (garanta que esse diretório esteja no seu `PATH`):
 
 ```sh
 go install .
+```
+
+Ou copie o executável compilado para um diretório já presente no `PATH` (por exemplo `~/.local/bin` ou `/usr/local/bin`):
+
+```sh
+install -m 0755 new-agentic-ai ~/.local/bin/new-agentic-ai
+```
+
+### 4. Validar o executável gerado
+
+```sh
+./new-agentic-ai --version
+./new-agentic-ai --help
 ```
 
 ## Uso
